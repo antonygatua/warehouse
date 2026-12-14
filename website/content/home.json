@@ -1,0 +1,73 @@
+{
+  "hero": {
+    "label": "Quality Healthcare Solutions",
+    "title": "Your Trusted Partner in Pharmaceutical Consulting and Distribution",
+    "subtitle": "Procurement and delivery of pharmaceutical products across East and Central Africa.",
+    "badge": "Serving East & Central Africa",
+    "image": ""
+  },
+  "trust": [
+    { "icon": "verified_user", "text": "Licensed pharmaceutical distributor" },
+    { "icon": "fact_check", "text": "Good Distribution Practice" },
+    { "icon": "policy", "text": "Regulatory expertise" },
+    { "icon": "public", "text": "East & Central Africa coverage" }
+  ],
+  "intro": {
+    "label": "Who we are",
+    "title": "A modern apothecary partner built on precision and trust.",
+    "text": "Based in Nairobi, Warehouse Pharmaceuticals empowers pharmacies, hospitals, and healthcare institutions with quality-assured medicines, disciplined wholesale distribution, and hands-on regulatory guidance across East and Central Africa."
+  },
+  "services": {
+    "label": "Commercial Services",
+    "title": "Two pillars of pharmaceutical care",
+    "cards": [
+      {
+        "title": "Distribution & Supply",
+        "text": "End-to-end procurement, wholesale and bulk distribution, streamlined order processing, and reliable regional delivery to healthcare facilities.",
+        "image": "",
+        "icon": "local_shipping",
+        "link": "services.html#distribution"
+      },
+      {
+        "title": "Regulatory Consultancy",
+        "text": "Specialist compliance advisory, product registration, import and export guidance, facility licensing support, and Good Distribution Practice advisory.",
+        "image": "",
+        "icon": "policy",
+        "link": "services.html#regulatory"
+      }
+    ]
+  },
+  "featured": {
+    "label": "Catalogue highlights",
+    "title": "Featured Products"
+  },
+  "steps": {
+    "label": "How ordering works",
+    "title": "Simple procurement in three steps",
+    "items": [
+      { "title": "Browse the catalogue", "text": "Review our essential formulations and bulk supply options tailored for clinical and retail dispensing." },
+      { "title": "Send your order", "text": "Build your order on the website or message our Nairobi desk on WhatsApp with your product list and quantities. Attach a prescription where required." },
+      { "title": "We confirm and deliver", "text": "Receive prompt batch verification, proforma invoicing, and GDP-compliant dispatch to your doorstep." }
+    ]
+  },
+  "serve": {
+    "label": "Who we serve",
+    "title": "Built for healthcare providers",
+    "items": [
+      { "icon": "local_pharmacy", "title": "Pharmacies", "text": "Consistent wholesale stock replenishment for community and retail pharmacies." },
+      { "icon": "local_hospital", "title": "Hospitals", "text": "Scheduled bulk procurement and batch-tracked supply for inpatient wards." },
+      { "icon": "medical_services", "title": "Clinics", "text": "Agile, right-sized orders for outpatient centres and specialist practices." },
+      { "icon": "inventory_2", "title": "Healthcare Institutions & Distributors", "text": "Cross-border wholesale partnerships and regulatory dossier support." }
+    ]
+  },
+  "coverage": {
+    "label": "Regional coverage",
+    "title": "Reliable supply across the region",
+    "text": "From our central distribution hub in Kilimani, Nairobi, we coordinate compliant pharmaceutical logistics and regulatory clearances across East and Central Africa.",
+    "countries": ["Kenya", "Uganda", "Tanzania", "Rwanda", "Burundi", "South Sudan", "DR Congo"]
+  },
+  "cta": {
+    "title": "Ready to place an order?",
+    "text": "Connect directly with our Nairobi pharmacy and regulatory desk for product availability, wholesale quotes, and regional dispatch."
+  }
+}

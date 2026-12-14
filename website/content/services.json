@@ -1,0 +1,54 @@
+{
+  "header": {
+    "label": "Commercial services",
+    "title": "Distribution and regulatory expertise, under one roof",
+    "text": "Integrated wholesale pharmaceutical supply and regulatory consultancy built for pharmacies, hospitals, and healthcare institutions across East and Central Africa."
+  },
+  "distribution": {
+    "label": "01 · Supply & logistics",
+    "title": "Distribution & Supply of Pharmaceutical Products",
+    "summary": "Procurement, bulk wholesale, and regional dispatch from Nairobi.",
+    "text": "Warehouse Pharmaceuticals specializes in the procurement, supply, and distribution of pharmaceutical products and healthcare-related supplies to pharmacies, hospitals, clinics, healthcare institutions, and other authorized pharmaceutical businesses. Our distribution services are designed to ensure that healthcare providers have access to the pharmaceutical products they need through reliable and efficient supply solutions.",
+    "closing": "Our goal is to establish dependable supply partnerships that support healthcare facilities and pharmaceutical businesses in delivering quality healthcare services.",
+    "image": "",
+    "items": [
+      { "icon": "medication", "title": "Pharmaceutical Product Procurement", "text": "Sourcing pharmaceutical products from appropriate manufacturers and suppliers to meet the needs of our customers." },
+      { "icon": "inventory_2", "title": "Wholesale & Bulk Distribution", "text": "Supplying pharmaceutical products to pharmacies, hospitals, clinics, and other authorized healthcare establishments." },
+      { "icon": "fact_check", "title": "Product Availability & Supply Management", "text": "Supporting customers in identifying and accessing the pharmaceutical products they require." },
+      { "icon": "local_shipping", "title": "Order Processing & Delivery", "text": "Facilitating customer orders and coordinating efficient delivery of products to their respective destinations." },
+      { "icon": "public", "title": "Regional Distribution", "text": "Supporting the procurement and distribution of pharmaceutical products across East and Central Africa." },
+      { "icon": "support_agent", "title": "Customer Support", "text": "Providing professional assistance to clients regarding product inquiries, availability, orders, and distribution arrangements." }
+    ]
+  },
+  "regulatory": {
+    "label": "02 · Compliance & advisory",
+    "title": "Regulatory Consultancy Services",
+    "summary": "Product registration, licensing, import/export, and GDP advisory.",
+    "text": "We assist pharmaceutical companies, distributors, importers, and healthcare businesses in understanding and navigating regulatory requirements to support compliance with applicable pharmaceutical laws, guidelines, and standards.",
+    "closing": "Through these services, Warehouse Pharmaceuticals seeks to simplify regulatory processes, promote compliance, and support the growth and sustainability of pharmaceutical businesses across the region.",
+    "image": "",
+    "items": [
+      { "icon": "policy", "title": "Regulatory Compliance Advisory", "text": "Guiding pharmaceutical businesses on relevant regulatory requirements and compliance obligations." },
+      { "icon": "assignment_turned_in", "title": "Product Registration Guidance", "text": "Providing guidance on pharmaceutical product registration requirements and the documentation needed for regulatory submissions." },
+      { "icon": "swap_horiz", "title": "Import & Export Regulatory Guidance", "text": "Advising clients on applicable regulatory procedures and documentation requirements for pharmaceutical product importation and exportation." },
+      { "icon": "verified_user", "title": "Licensing & Documentation Support", "text": "Assisting businesses in understanding licensing procedures and preparing relevant regulatory documentation." },
+      { "icon": "notifications_active", "title": "Regulatory Updates", "text": "Keeping clients informed about relevant changes in pharmaceutical regulations, policies, and industry requirements." },
+      { "icon": "thermostat", "title": "Good Distribution Practices (GDP)", "text": "Advising businesses on appropriate pharmaceutical storage, handling, transportation, and distribution standards." },
+      { "icon": "description", "title": "Regulatory Documentation Review", "text": "Supporting clients in reviewing documentation to identify potential compliance gaps." }
+    ]
+  },
+  "process": {
+    "label": "Partnership process",
+    "title": "How to work with us",
+    "steps": [
+      { "title": "Get in touch", "text": "Reach our Nairobi commercial desk via WhatsApp, phone, or email." },
+      { "title": "Tell us your needs", "text": "Share your product list, facility volume, or regulatory scope." },
+      { "title": "Receive a tailored proposal", "text": "Get a clear quotation, dispatch timeline, and compliance checklist." },
+      { "title": "Ongoing support", "text": "Rely on scheduled replenishment and continuous regulatory guidance." }
+    ]
+  },
+  "cta": {
+    "title": "Talk to our team",
+    "text": "Speak directly with our Nairobi distribution and regulatory specialists to set up an account or request advisory support."
+  }
+}

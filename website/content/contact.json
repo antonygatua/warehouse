@@ -1,0 +1,16 @@
+{
+  "header": {
+    "label": "Contact us",
+    "title": "Let’s talk about your supply needs"
+  },
+  "form": {
+    "title": "Send an enquiry",
+    "text": "Share your facility details or regulatory requirements and our Nairobi desk will respond within one business day.",
+    "enquiry_types": ["Product order", "Regulatory consultancy", "Partnership", "Other"],
+    "success": "Thank you. Your enquiry is ready to send — finish sending it in WhatsApp or your email app."
+  },
+  "map": {
+    "label": "Our location",
+    "title": "Elysee Plaza, Kilimani, Nairobi"
+  }
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — Warehouse Pharmaceuticals</title>
+  <meta name="description" content="Product information from Warehouse Pharmaceuticals.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..600,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/pages.js" defer></script>
+</head>
+<body class="is-loading" data-page="product" data-content="products">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="bg-background py-14 lg:py-20">
+      <div id="product-detail" class="wrap grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <div id="main-image" class="aspect-[4/3] bg-surface-variant border border-outline rounded-lg overflow-hidden"></div>
+          <div id="thumbs" class="grid grid-cols-4 gap-3" role="group" aria-label="Product views" hidden></div>
+        </div>
+        <div class="lg:col-span-6 flex flex-col gap-6">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-sm text-on-surface-variant">
+            <a href="products.html" class="hover:text-on-surface transition-colors">Products</a>
+            <span aria-hidden="true">/</span>
+            <span id="crumb-category" class="text-on-surface"></span>
+          </nav>
+          <div id="badges" class="flex flex-wrap items-center gap-3"></div>
+          <h1 id="product-name" class="h-display"></h1>
+          <p id="product-text" class="lead"></p>
+          <div id="spec-table" class="card overflow-hidden"><dl class="divide-y divide-outline"></dl></div>
+          <div id="rx-note" hidden class="flex gap-3 items-start bg-accent-soft rounded-md p-4 font-body text-body-sm text-on-secondary">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">prescriptions</span>
+            <span>Prescription-only medicine. Individual buyers will be asked to upload a valid prescription when placing an order.</span>
+          </div>
+          <div class="flex flex-col gap-3 pt-2">
+            <div class="flex items-center gap-3">
+              <label for="qty" class="font-body text-body-sm font-semibold text-on-surface">Quantity</label>
+              <div class="flex items-center border border-outline rounded-full bg-surface">
+                <button type="button" data-step="-1" class="w-10 h-10 flex items-center justify-center text-primary" aria-label="Decrease quantity"><span class="material-symbols-outlined" aria-hidden="true">remove</span></button>
+                <input id="qty" type="number" min="1" max="999" value="1" inputmode="numeric" class="form-input w-14 h-10 border-0 bg-transparent text-center font-body text-body-md tabular-nums focus:ring-0 p-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none">
+                <button type="button" data-step="1" class="w-10 h-10 flex items-center justify-center text-primary" aria-label="Increase quantity"><span class="material-symbols-outlined" aria-hidden="true">add</span></button>
+              </div>
+            </div>
+            <button id="add-btn" type="button" data-qty-from="#qty" class="btn-primary w-full"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_shopping_cart</span><span>Add to order</span></button>
+            <a id="wa-btn" href="#" target="_blank" rel="noopener" class="btn-wa w-full hover:scale-[1.01]"><svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg><span>Order on WhatsApp</span></a>
+            <a id="quote-btn" href="#" class="btn-outline w-full">Request a quote by email</a>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant" data-c="page.detail_disclaimer"></p>
+        </div>
+      </div>
+      <div id="not-found" hidden class="wrap">
+        <div class="card p-10 text-center flex flex-col items-center gap-4">
+          <h1 class="h-headline">Product not found</h1>
+          <p class="lead">This product may have been renamed or removed from the catalogue.</p>
+          <a href="products.html" class="btn-primary">Back to all products</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="related" class="bg-surface-variant py-20 lg:py-24" hidden>
+      <div class="wrap flex flex-col gap-10">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <h2 class="h-headline">Related products</h2>
+          <a href="products.html" class="link-arrow">View full catalogue →</a>
+        </div>
+        <div id="related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

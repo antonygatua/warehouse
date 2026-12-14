@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Place an Order — Warehouse Pharmaceuticals</title>
+  <meta name="description" content="Place an order with Warehouse Pharmaceuticals and attach your prescription. Orders are confirmed on WhatsApp.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..600,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/order.js" defer></script>
+</head>
+<body class="is-loading" data-page="order" data-content="order">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="bg-surface-variant border-b border-outline py-14 lg:py-16">
+      <div class="wrap flex flex-col gap-4">
+        <span class="eyebrow" data-c="header.label"></span>
+        <h1 class="h-display" data-c="header.title"></h1>
+        <p class="lead" data-c="header.text"></p>
+      </div>
+    </section>
+
+    <section class="bg-background py-12 lg:py-16">
+      <div class="wrap">
+        <form id="order-form" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" novalidate>
+          <div class="lg:col-span-8 flex flex-col gap-8">
+
+            <!-- 1. Products -->
+            <fieldset class="card p-6 sm:p-8 flex flex-col gap-6">
+              <legend class="sr-only">Products</legend>
+              <h2 class="flex items-center gap-3 font-title text-title text-on-surface"><span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-button text-button shrink-0">1</span>Products</h2>
+              <ul id="order-items" class="flex flex-col divide-y divide-outline border-y border-outline"></ul>
+              <div id="order-empty" hidden class="flex flex-col items-center text-center gap-3 py-6">
+                <span class="material-symbols-outlined text-[40px] text-secondary" aria-hidden="true">shopping_bag</span>
+                <p class="font-body text-body-md text-on-surface">Your order is empty.</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Add products below, or <a href="products.html" class="underline underline-offset-4 hover:text-secondary">browse the catalogue</a>.</p>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <label for="add-select" class="sr-only">Add a product</label>
+                <select id="add-select" class="field-select sm:flex-1"><option value="">Add a product…</option></select>
+                <button id="add-select-btn" type="button" class="btn-outline h-12 shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>Add</button>
+              </div>
+              <p id="items-error" hidden class="font-body text-body-sm text-error" role="alert">Please add at least one product.</p>
+            </fieldset>
+
+            <!-- 2. Customer -->
+            <fieldset class="card p-6 sm:p-8 flex flex-col gap-6">
+              <legend class="sr-only">Your details</legend>
+              <h2 class="flex items-center gap-3 font-title text-title text-on-surface"><span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-button text-button shrink-0">2</span>Your details</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Who is ordering?">
+                <label class="buyer-opt card p-5 flex items-start gap-3 cursor-pointer has-[:checked]:border-primary has-[:checked]:ring-1 has-[:checked]:ring-primary">
+                  <input type="radio" name="buyer" value="individual" checked class="form-radio mt-1 text-primary focus:ring-secondary">
+                  <span class="flex flex-col gap-1"><span class="font-body text-body-md font-semibold text-on-surface">Individual</span><span class="font-body text-body-sm text-on-surface-variant">Ordering for myself or my family</span></span>
+                </label>
+                <label class="buyer-opt card p-5 flex items-start gap-3 cursor-pointer has-[:checked]:border-primary has-[:checked]:ring-1 has-[:checked]:ring-primary">
+                  <input type="radio" name="buyer" value="business" class="form-radio mt-1 text-primary focus:ring-secondary">
+                  <span class="flex flex-col gap-1"><span class="font-body text-body-md font-semibold text-on-surface">Business / facility</span><span class="font-body text-body-sm text-on-surface-variant">Pharmacy, clinic, hospital or distributor</span></span>
+                </label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div data-business hidden><label for="o-business" class="field-label">Business / facility name</label><input id="o-business" name="business" type="text" autocomplete="organization" class="field" placeholder="e.g. Kilimani Care Pharmacy"></div>
+                <div data-business hidden><label for="o-btype" class="field-label">Facility type</label>
+                  <select id="o-btype" name="business_type" class="field-select"><option>Pharmacy</option><option>Clinic</option><option>Hospital</option><option>Distributor</option><option>Other</option></select></div>
+                <div><label for="o-name" class="field-label">Full name</label><input id="o-name" name="name" type="text" required autocomplete="name" class="field" placeholder="Your name"></div>
+                <div><label for="o-phone" class="field-label">Phone / WhatsApp number</label><input id="o-phone" name="phone" type="tel" required autocomplete="tel" class="field" placeholder="+254 7XX XXX XXX"></div>
+                <div><label for="o-email" class="field-label">Email <span class="font-normal text-on-surface-variant">(optional)</span></label><input id="o-email" name="email" type="email" autocomplete="email" class="field" placeholder="you@example.com"></div>
+                <div><label for="o-location" class="field-label">Delivery town / area</label><input id="o-location" name="location" type="text" required autocomplete="address-level2" class="field" placeholder="e.g. Kilimani, Nairobi"></div>
+                <div class="sm:col-span-2"><label for="o-notes" class="field-label">Delivery address &amp; notes <span class="font-normal text-on-surface-variant">(optional)</span></label><textarea id="o-notes" name="notes" rows="3" class="field-area" placeholder="Building, street, landmark, preferred delivery time…"></textarea></div>
+              </div>
+            </fieldset>
+
+            <!-- 3. Prescription -->
+            <fieldset class="card p-6 sm:p-8 flex flex-col gap-5">
+              <legend class="sr-only">Prescription</legend>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="flex items-center gap-3 font-title text-title text-on-surface"><span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-button text-button shrink-0">3</span><span data-c="prescription.title"></span></h2>
+                <span id="rx-badge" class="chip-rx"></span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant" data-c="prescription.text"></p>
+              <p id="rx-required" hidden class="flex gap-2 items-start bg-accent-soft rounded-md p-4 font-body text-body-sm text-on-secondary">
+                <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">prescriptions</span><span data-c="prescription.required_note"></span>
+              </p>
+              <label id="dropzone" for="o-rx" class="flex flex-col items-center justify-center gap-3 text-center border-2 border-dashed border-outline rounded-lg bg-background px-6 py-10 cursor-pointer hover:border-secondary transition-colors">
+                <span class="w-14 h-14 rounded-full bg-accent-soft text-secondary flex items-center justify-center"><span class="material-symbols-outlined text-[28px]" aria-hidden="true">upload_file</span></span>
+                <span class="font-body text-body-md font-semibold text-on-surface">Upload prescription</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Photo (JPG, PNG) or PDF · up to 10 MB · drag &amp; drop or tap to choose</span>
+                <input id="o-rx" name="prescription" type="file" accept="image/*,application/pdf" multiple class="sr-only">
+              </label>
+              <ul id="rx-files" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></ul>
+              <p id="rx-error" hidden class="font-body text-body-sm text-error" role="alert"></p>
+              <p class="flex gap-2 items-start font-body text-body-sm text-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px] shrink-0 text-secondary" aria-hidden="true">lock</span>
+                <span>Your prescription stays on your device — it is not stored on this website. You’ll send it to our pharmacist directly in WhatsApp.</span>
+              </p>
+            </fieldset>
+          </div>
+
+          <!-- Summary -->
+          <aside class="lg:col-span-4 lg:sticky lg:top-28">
+            <div class="card p-6 sm:p-8 flex flex-col gap-5">
+              <h2 class="font-title text-title text-on-surface">Order summary</h2>
+              <dl class="flex flex-col gap-3 font-body text-body-sm">
+                <div class="flex justify-between gap-4"><dt class="text-on-surface-variant">Products</dt><dd id="sum-lines" class="text-on-surface font-semibold tabular-nums">0</dd></div>
+                <div class="flex justify-between gap-4"><dt class="text-on-surface-variant">Total quantity</dt><dd id="sum-qty" class="text-on-surface font-semibold tabular-nums">0</dd></div>
+                <div class="flex justify-between gap-4"><dt class="text-on-surface-variant">Prescription items</dt><dd id="sum-rx" class="text-on-surface font-semibold tabular-nums">0</dd></div>
+                <div class="flex justify-between gap-4"><dt class="text-on-surface-variant">Prescription attached</dt><dd id="sum-file" class="text-on-surface font-semibold">No</dd></div>
+              </dl>
+              <p class="font-body text-body-sm text-on-surface-variant border-t border-outline pt-4">Prices and availability are confirmed by our team on WhatsApp before dispatch.</p>
+              <label class="flex gap-3 items-start font-body text-body-sm text-on-surface cursor-pointer">
+                <input id="o-consent" type="checkbox" required class="form-checkbox mt-0.5 rounded text-primary focus:ring-secondary">
+                <span data-c="consent"></span>
+              </label>
+              <p id="form-error" hidden class="font-body text-body-sm text-error" role="alert"></p>
+              <button type="submit" class="btn-wa w-full"><svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg><span>Send order via WhatsApp</span></button>
+            </div>
+          </aside>
+        </form>
+
+        <!-- Success -->
+        <div id="order-success" hidden class="scroll-mt-28 max-w-2xl mx-auto card p-8 sm:p-10 flex flex-col gap-6" tabindex="-1">
+          <span class="w-14 h-14 rounded-full bg-accent-soft text-secondary flex items-center justify-center"><span class="material-symbols-outlined text-[32px]" aria-hidden="true">check_circle</span></span>
+          <div class="flex flex-col gap-2">
+            <span class="eyebrow">Order reference <span id="success-ref" class="text-on-surface tabular-nums"></span></span>
+            <h2 class="h-headline" data-c="success.title"></h2>
+            <p class="lead" data-c="success.text"></p>
+          </div>
+          <div id="success-rx" hidden class="flex flex-col gap-4 bg-accent-soft rounded-md p-5">
+            <p class="flex gap-2 items-start font-body text-body-md text-on-secondary"><span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">prescriptions</span><span data-c="success.prescription_note"></span></p>
+            <button id="share-rx" type="button" hidden class="btn-primary self-start"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>Share prescription to WhatsApp</button>
+          </div>
+          <pre id="success-summary" class="whitespace-pre-wrap font-body text-body-sm text-on-surface bg-background border border-outline rounded-md p-5"></pre>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a id="reopen-wa" href="#" target="_blank" rel="noopener" class="btn-wa flex-1"><svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg>Open WhatsApp again</a>
+            <a href="products.html" class="btn-outline flex-1">Back to products</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

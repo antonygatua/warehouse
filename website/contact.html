@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Warehouse Pharmaceuticals</title>
+  <meta name="description" content="Contact Warehouse Pharmaceuticals in Kilimani, Nairobi by phone, WhatsApp or email.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..600,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/pages.js" defer></script>
+</head>
+<body class="is-loading" data-page="contact" data-content="contact">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="bg-background py-16 lg:py-24">
+      <div class="wrap grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 flex flex-col gap-8">
+          <div class="flex flex-col gap-4">
+            <span class="eyebrow" data-c="header.label"></span>
+            <h1 class="h-display" data-c="header.title"></h1>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a data-tel href="#" class="card p-5 flex flex-col gap-3 hover:border-secondary transition-colors">
+              <span class="w-11 h-11 rounded-full bg-accent-soft text-secondary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">call</span></span>
+              <span class="eyebrow">Call</span><span class="font-body text-body-md font-semibold text-on-surface" data-site="phone_display"></span>
+            </a>
+            <a data-wa href="#" target="_blank" rel="noopener" class="card p-5 flex flex-col gap-3 hover:border-secondary transition-colors">
+              <span class="w-11 h-11 rounded-full bg-accent-soft text-secondary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">chat</span></span>
+              <span class="eyebrow">WhatsApp</span><span class="font-body text-body-md font-semibold text-on-surface">Chat with us</span>
+            </a>
+            <a data-mailto href="#" class="card p-5 flex flex-col gap-3 hover:border-secondary transition-colors">
+              <span class="w-11 h-11 rounded-full bg-accent-soft text-secondary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">mail</span></span>
+              <span class="eyebrow">Email</span><span class="font-body text-body-sm font-semibold text-on-surface break-all" data-site="email"></span>
+            </a>
+            <a href="#location-map" class="card p-5 flex flex-col gap-3 hover:border-secondary transition-colors">
+              <span class="w-11 h-11 rounded-full bg-accent-soft text-secondary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">location_on</span></span>
+              <span class="eyebrow">Visit</span><span class="font-body text-body-sm font-semibold text-on-surface" data-site="address"></span>
+            </a>
+          </div>
+          <div class="card p-6 flex flex-col gap-4">
+            <h2 class="font-body text-body-md font-semibold text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-secondary" aria-hidden="true">schedule</span>Business hours</h2>
+            <dl id="hours" class="flex flex-col divide-y divide-outline font-body text-body-sm"></dl>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="card p-6 sm:p-10 flex flex-col gap-6">
+            <div class="flex flex-col gap-2">
+              <h2 class="font-title text-title text-on-surface" data-c="form.title"></h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-c="form.text"></p>
+            </div>
+            <form id="enquiry-form" class="grid grid-cols-1 sm:grid-cols-2 gap-5" novalidate>
+              <div><label for="full-name" class="field-label">Full name</label><input id="full-name" name="full_name" type="text" required autocomplete="name" class="field" placeholder="Your name"></div>
+              <div><label for="facility-name" class="field-label">Business / facility name <span class="font-normal text-on-surface-variant">(optional)</span></label><input id="facility-name" name="facility_name" type="text" autocomplete="organization" class="field" placeholder="e.g. Kilimani Care Pharmacy"></div>
+              <div><label for="email" class="field-label">Email</label><input id="email" name="email" type="email" required autocomplete="email" class="field" placeholder="you@example.com"></div>
+              <div><label for="phone" class="field-label">Phone</label><input id="phone" name="phone" type="tel" required autocomplete="tel" class="field" placeholder="+254 7XX XXX XXX"></div>
+              <div class="sm:col-span-2"><label for="enquiry-type" class="field-label">Enquiry type</label><select id="enquiry-type" name="enquiry_type" class="field-select"></select></div>
+              <div class="sm:col-span-2"><label for="message" class="field-label">Message</label><textarea id="message" name="message" rows="5" required class="field-area" placeholder="Tell us about the products, quantities, or regulatory support you require…"></textarea></div>
+              <p id="form-error" hidden class="sm:col-span-2 font-body text-body-sm text-error" role="alert"></p>
+              <div class="sm:col-span-2 flex flex-col sm:flex-row gap-3">
+                <button type="submit" value="whatsapp" class="btn-wa flex-1"><svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg><span>Send via WhatsApp</span></button>
+                <button type="submit" value="email" class="btn-outline flex-1"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span><span>Send via email</span></button>
+              </div>
+            </form>
+            <div id="form-success" hidden class="flex gap-3 items-start bg-accent-soft rounded-md p-4 font-body text-body-sm text-on-secondary" role="status">
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">check_circle</span><span data-c="form.success"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="location-map" class="bg-surface-variant border-t border-outline py-20 scroll-mt-20">
+      <div class="wrap flex flex-col gap-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-col gap-3"><span class="eyebrow" data-c="map.label"></span><h2 class="h-headline" data-c="map.title"></h2></div>
+          <a id="map-link" href="#" target="_blank" rel="noopener" class="link-arrow">Open in Google Maps →</a>
+        </div>
+        <div class="aspect-[4/3] sm:aspect-[21/9] rounded-lg overflow-hidden border border-outline bg-background">
+          <iframe id="map-frame" title="Map showing our location" class="w-full h-full" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

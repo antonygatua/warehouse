@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found — Warehouse Pharmaceuticals</title>
+  <link rel="icon" href="/warehouse/assets/img/favicon.svg" type="image/svg+xml">
+  <style>
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F8F4EE;color:#1A203F;font-family:Manrope,system-ui,sans-serif;text-align:center;padding:24px}
+    h1{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:40px;margin:0 0 12px}
+    p{color:#6D6861;margin:0 0 28px}
+    a{display:inline-block;background:#1A203F;color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:600}
+  </style>
+</head>
+<body>
+  <div>
+    <h1>Page not found</h1>
+    <p>The page you’re looking for doesn’t exist or has moved.</p>
+    <a href="./" id="home">Go to the homepage</a>
+  </div>
+  <script>
+    // Works both on a project site (/warehouse/) and on a custom domain later
+    var base = location.pathname.split('/')[1];
+    document.getElementById('home').href = base && location.hostname.endsWith('github.io') ? '/' + base + '/' : '/';
+  </script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warehouse Pharmaceuticals — Pharmaceutical Distribution &amp; Regulatory Consultancy</title>
+  <meta name="description" content="Warehouse Pharmaceuticals: pharmaceutical procurement, distribution and regulatory consultancy across East and Central Africa. Order on WhatsApp.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..600,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/pages.js" defer></script>
+</head>
+<body class="is-loading" data-page="home" data-content="home">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Hero -->
+    <section class="bg-background py-16 lg:py-24">
+      <div class="wrap grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 flex flex-col items-start gap-6">
+          <span class="eyebrow" data-c="hero.label"></span>
+          <h1 class="h-display" data-c="hero.title"></h1>
+          <p class="lead" data-c="hero.subtitle"></p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a data-wa href="#" target="_blank" rel="noopener" class="btn-wa">
+              <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg>
+              <span>Order on WhatsApp</span>
+            </a>
+            <a href="products.html" class="btn-outline">Browse Products</a>
+          </div>
+        </div>
+        <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-md">
+            <div class="aspect-[3/4] rounded-full overflow-hidden border border-outline bg-surface-variant">
+              <img data-c-src="hero.image" data-icon="local_pharmacy" alt="Warehouse Pharmaceuticals" class="w-full h-full object-cover" hidden>
+            </div>
+            <div class="absolute bottom-8 -left-4 sm:-left-8 bg-surface border border-outline rounded-full px-5 py-3 shadow-sm flex items-center gap-3">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-tertiary shrink-0" aria-hidden="true"></span>
+              <span class="font-button text-button text-on-surface whitespace-nowrap" data-c="hero.badge"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust strip -->
+    <section class="bg-surface-variant border-y border-outline py-10">
+      <div class="wrap grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-list="trust">
+        <template>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-surface border border-outline flex items-center justify-center shrink-0 text-secondary">
+              <span class="material-symbols-outlined" aria-hidden="true" data-i="icon"></span>
+            </div>
+            <span class="font-button text-button text-on-surface" data-i="text"></span>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <!-- Intro -->
+    <section class="bg-background py-24 lg:py-section">
+      <div class="wrap">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <span class="eyebrow" data-c="intro.label"></span>
+            <h2 class="h-headline" data-c="intro.title"></h2>
+          </div>
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <p class="lead" data-c="intro.text"></p>
+            <div><a href="about.html" class="link-arrow">About us →</a></div>
+          </div>
+        </div>
+        <div class="mt-20 flex items-center gap-3" aria-hidden="true">
+          <span class="w-8 h-3 rounded-full bg-primary"></span>
+          <span class="w-8 h-3 rounded-full bg-secondary"></span>
+          <span class="w-8 h-3 rounded-full bg-accent-soft border border-outline"></span>
+          <span class="w-8 h-3 rounded-full bg-tertiary"></span>
+          <div class="h-px flex-1 bg-outline ml-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="bg-surface-variant py-24 lg:py-section">
+      <div class="wrap flex flex-col gap-12">
+        <div class="flex flex-col gap-3 max-w-xl">
+          <span class="eyebrow" data-c="services.label"></span>
+          <h2 class="h-headline" data-c="services.title"></h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch" data-list="services.cards">
+          <template>
+            <article class="card overflow-hidden flex flex-col h-full transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5">
+              <div class="aspect-[16/10] bg-background overflow-hidden">
+                <img data-i-src="image" data-i-icon="icon" alt="" class="w-full h-full object-cover" hidden>
+              </div>
+              <div class="p-8 flex flex-col gap-4 flex-1 justify-between">
+                <div class="flex flex-col gap-3">
+                  <h3 class="font-title text-title text-on-surface" data-i="title"></h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-i="text"></p>
+                </div>
+                <div class="pt-2"><a data-i-href="link" href="services.html" class="link-arrow">Learn more →</a></div>
+              </div>
+            </article>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured products -->
+    <section class="bg-background py-24 lg:py-section">
+      <div class="wrap flex flex-col gap-12">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div class="flex flex-col gap-3">
+            <span class="eyebrow" data-c="featured.label"></span>
+            <h2 class="h-headline" data-c="featured.title"></h2>
+          </div>
+          <a href="products.html" class="link-arrow">View full catalogue →</a>
+        </div>
+        <div id="featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"></div>
+      </div>
+    </section>
+
+    <!-- How ordering works -->
+    <section class="bg-surface-variant py-24 lg:py-section">
+      <div class="wrap flex flex-col gap-12">
+        <div class="flex flex-col gap-3 max-w-xl">
+          <span class="eyebrow" data-c="steps.label"></span>
+          <h2 class="h-headline" data-c="steps.title"></h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8" data-list="steps.items">
+          <template>
+            <div class="card p-8 flex flex-col gap-5">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent-soft text-on-secondary font-button text-button" data-i-n></span>
+              <div class="flex flex-col gap-2">
+                <h3 class="font-headline text-body-lg font-medium text-on-surface" data-i="title"></h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-i="text"></p>
+              </div>
+            </div>
+          </template>
+        </div>
+        <div class="flex flex-wrap gap-4">
+          <a href="order.html" class="btn-primary">Place an order</a>
+          <a data-wa href="#" target="_blank" rel="noopener" class="btn-outline">Message us on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who we serve -->
+    <section class="bg-background py-24 lg:py-section">
+      <div class="wrap flex flex-col gap-12">
+        <div class="flex flex-col gap-3 max-w-xl">
+          <span class="eyebrow" data-c="serve.label"></span>
+          <h2 class="h-headline" data-c="serve.title"></h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch" data-list="serve.items">
+          <template>
+            <a href="contact.html" class="card p-6 flex flex-col gap-4 h-full transition-colors duration-state-change hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <div class="w-12 h-12 rounded-full bg-accent-soft text-secondary flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true" data-i="icon"></span>
+              </div>
+              <h3 class="font-title text-title text-on-surface" data-i="title"></h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-i="text"></p>
+            </a>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coverage -->
+    <section class="bg-surface-variant py-24 lg:py-section">
+      <div class="wrap grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6">
+          <div class="bg-background border border-outline rounded-lg p-8 flex items-center justify-center">
+            <svg viewBox="0 0 460 420" class="w-full max-w-md h-auto" role="img" aria-label="Map of East and Central Africa highlighting the countries we serve">
+              <path d="M55,60 L145,45 L220,35 L310,55 L380,105 L405,190 L385,295 L325,365 L235,385 L155,365 L75,320 L40,210 Z" fill="#EFE7DB" stroke="#D9CBB7" stroke-width="1.5"/>
+              <path d="M75,145 L155,130 L195,155 L205,235 L185,305 L125,315 L75,270 L65,195 Z" fill="#52C2B6" fill-opacity="0.65" stroke="#1A203F" stroke-width="1.5"/>
+              <path d="M165,75 L255,70 L275,115 L235,145 L175,140 L155,115 Z" fill="#52C2B6" fill-opacity="0.7" stroke="#1A203F" stroke-width="1.5"/>
+              <path d="M205,145 L255,140 L265,185 L230,205 L200,185 Z" fill="#52C2B6" fill-opacity="0.85" stroke="#1A203F" stroke-width="1.5"/>
+              <path d="M255,120 L335,115 L360,175 L335,240 L285,225 L260,185 Z" fill="#52C2B6" stroke="#1A203F" stroke-width="1.75"/>
+              <path d="M200,200 L225,198 L225,222 L202,222 Z" fill="#52C2B6" fill-opacity="0.9" stroke="#1A203F" stroke-width="1.5"/>
+              <path d="M202,223 L225,223 L222,248 L200,245 Z" fill="#52C2B6" fill-opacity="0.85" stroke="#1A203F" stroke-width="1.5"/>
+              <path d="M225,205 L285,225 L340,245 L330,325 L265,335 L220,295 L222,248 Z" fill="#52C2B6" fill-opacity="0.8" stroke="#1A203F" stroke-width="1.5"/>
+              <circle cx="308" cy="188" r="7" fill="#1A203F"/>
+              <circle cx="308" cy="188" r="3.5" fill="#7DC829"/>
+              <text x="320" y="192" fill="#1A203F" font-family="Manrope, sans-serif" font-size="12" font-weight="700">Nairobi Hub</text>
+              <text x="115" y="230" fill="#1A203F" font-family="Manrope, sans-serif" font-size="11" font-weight="600">DRC</text>
+              <text x="188" y="112" fill="#1A203F" font-family="Manrope, sans-serif" font-size="11" font-weight="600">South Sudan</text>
+              <text x="213" y="175" fill="#1A203F" font-family="Manrope, sans-serif" font-size="11" font-weight="600">Uganda</text>
+              <text x="292" y="155" fill="#1A203F" font-family="Manrope, sans-serif" font-size="11" font-weight="600">Kenya</text>
+              <text x="255" y="282" fill="#1A203F" font-family="Manrope, sans-serif" font-size="11" font-weight="600">Tanzania</text>
+            </svg>
+          </div>
+        </div>
+        <div class="lg:col-span-6 flex flex-col gap-6">
+          <span class="eyebrow" data-c="coverage.label"></span>
+          <h2 class="h-headline" data-c="coverage.title"></h2>
+          <p class="lead" data-c="coverage.text"></p>
+          <div class="flex flex-wrap gap-2.5 pt-2" data-list="coverage.countries">
+            <template><span class="px-4 py-1.5 rounded-full bg-surface border border-outline font-body text-body-sm text-on-surface" data-i-self></span></template>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA band -->
+    <section class="bg-primary text-on-primary py-24">
+      <div class="wrap flex flex-col items-center text-center gap-6">
+        <h2 class="font-headline text-headline-mobile lg:text-headline text-on-primary text-balance" data-c="cta.title"></h2>
+        <p class="font-body text-body-lg text-on-primary/80 max-w-xl text-pretty" data-c="cta.text"></p>
+        <div class="flex flex-wrap items-center justify-center gap-6 pt-2">
+          <a data-wa href="#" target="_blank" rel="noopener" class="btn-wa focus-visible:ring-offset-primary">
+            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg>
+            <span>Chat with us on WhatsApp</span>
+          </a>
+          <a data-tel href="#" class="font-button text-button text-on-primary hover:text-secondary transition-colors underline underline-offset-4">Call <span data-site="phone_display"></span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+</body>
+</html>

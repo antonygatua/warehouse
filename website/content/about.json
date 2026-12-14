@@ -1,0 +1,36 @@
+{
+  "hero": {
+    "label": "About us",
+    "title": "Empowering healthcare across East and Central Africa",
+    "image": ""
+  },
+  "mission": {
+    "label": "Our mission",
+    "text": "At Warehouse Pharmaceuticals, our mission is to empower pharmaceutical businesses and healthcare facilities in East and Central Africa by providing expert guidance on regulatory compliance, efficient distribution solutions, and access to quality pharmaceutical and hospital products. We are dedicated to delivering exceptional service, driving innovation, and fostering long-term partnerships with our clients, employees, and stakeholders."
+  },
+  "values": {
+    "label": "Core values",
+    "title": "Principles that guide every consignment",
+    "items": [
+      { "title": "Integrity", "text": "We conduct our business with honesty, transparency, and ethical integrity, maintaining the highest standards of professionalism and trustworthiness in all our dealings." },
+      { "title": "Excellence", "text": "We strive for excellence in everything we do, from providing expert consultancy services to delivering seamless distribution solutions, aiming to exceed the expectations of our clients and stakeholders." },
+      { "title": "Innovation", "text": "We embrace innovation and continuous improvement, seeking out new technologies and methodologies to enhance our services and drive efficiency in the pharmaceutical industry." },
+      { "title": "Customer Focus", "text": "Our clients are at the heart of everything we do. We listen attentively to their needs, prioritize their satisfaction, and tailor our services to meet their specific requirements." }
+    ]
+  },
+  "why": {
+    "label": "Why partner with us",
+    "title": "Built for reliability across borders",
+    "image": "",
+    "items": [
+      { "title": "Licensed & GDP-compliant operations", "text": "Full regulatory standing and temperature-aware storage at our Nairobi hub." },
+      { "title": "Distribution and regulatory advisory together", "text": "Combine wholesale procurement with dossier and licensing guidance under one roof." },
+      { "title": "Proven East & Central Africa reach", "text": "Dependable cross-border dispatch across seven regional healthcare markets." },
+      { "title": "Direct WhatsApp order desk", "text": "Prompt batch verification, proforma invoices, and responsive pharmacist support." }
+    ]
+  },
+  "cta": {
+    "title": "Partner with Warehouse Pharmaceuticals",
+    "text": "Speak directly with our Nairobi team to open a wholesale account or discuss regulatory support."
+  }
+}

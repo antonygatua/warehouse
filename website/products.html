@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — Warehouse Pharmaceuticals</title>
+  <meta name="description" content="Browse the Warehouse Pharmaceuticals product catalogue and order on WhatsApp.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..600,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/pages.js" defer></script>
+</head>
+<body class="is-loading" data-page="products" data-content="products">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="bg-surface-variant border-b border-outline py-16 lg:py-20">
+      <div class="wrap flex flex-col gap-4">
+        <span class="eyebrow" data-c="page.label"></span>
+        <h1 class="h-display max-w-4xl" data-c="page.title"></h1>
+        <p class="lead" data-c="page.text"></p>
+      </div>
+    </section>
+
+    <section class="bg-accent-soft border-b border-outline py-3.5">
+      <div class="wrap flex items-center gap-3 text-on-secondary">
+        <span class="material-symbols-outlined shrink-0 text-body-lg" aria-hidden="true">info</span>
+        <p class="font-body text-body-sm text-on-secondary text-pretty" data-c="page.notice"></p>
+      </div>
+    </section>
+
+    <section class="bg-background py-16 lg:py-20">
+      <div class="wrap flex flex-col gap-8">
+        <div class="relative max-w-2xl">
+          <label for="product-search" class="sr-only">Search products</label>
+          <span class="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+          <input id="product-search" type="search" placeholder="Search products…" autocomplete="off" class="form-input w-full h-14 pl-14 pr-6 rounded-full bg-surface border border-outline font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/30">
+        </div>
+        <div id="filter-chips" class="flex flex-wrap items-center gap-2.5" role="group" aria-label="Filter products by category"></div>
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-outline">
+          <p id="result-count" class="font-body text-body-sm text-on-surface-variant tabular-nums" aria-live="polite"></p>
+          <div class="flex items-center gap-3">
+            <label for="sort-select" class="font-body text-body-sm text-on-surface-variant">Sort by</label>
+            <select id="sort-select" class="form-select h-10 pl-4 pr-10 rounded-full bg-surface border border-outline font-body text-body-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/30">
+              <option value="featured">Featured</option>
+              <option value="az">Name: A–Z</option>
+              <option value="za">Name: Z–A</option>
+              <option value="rx">Prescription first</option>
+            </select>
+          </div>
+        </div>
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"></div>
+        <div id="no-results" hidden class="card p-10 text-center flex flex-col items-center gap-3">
+          <span class="material-symbols-outlined text-[40px] text-secondary" aria-hidden="true">search_off</span>
+          <p class="font-body text-body-md text-on-surface">No products match your search.</p>
+          <p class="font-body text-body-sm text-on-surface-variant">We can source on request — ask us on WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-primary text-on-primary py-20">
+      <div class="wrap flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="flex flex-col gap-3 max-w-2xl">
+          <h2 class="font-headline text-headline-mobile lg:text-headline text-on-primary text-balance" data-c="page.sourcing_title"></h2>
+          <p class="font-body text-body-lg text-on-primary/80 text-pretty" data-c="page.sourcing_text"></p>
+        </div>
+        <a id="sourcing-wa" data-wa="Hello Warehouse Pharmaceuticals, I would like to request a product that is not listed in your catalogue: " href="#" target="_blank" rel="noopener" class="btn-wa shrink-0 focus-visible:ring-offset-primary"><svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg><span>Request on WhatsApp</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

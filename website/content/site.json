@@ -1,0 +1,17 @@
+{
+  "company_name": "Warehouse Pharmaceuticals",
+  "whatsapp_number": "2547080366685",
+  "whatsapp_greeting": "Hello Warehouse Pharmaceuticals, I would like to inquire about your products and place an order.",
+  "phone_display": "0708 036 6685",
+  "phone_link": "+2547080366685",
+  "email": "warehousepharmaceuticals@gmail.com",
+  "address": "Elysee Plaza, Kilimani Road, Kilimani, Nairobi, Kenya",
+  "map_query": "Elysee Plaza, Kilimani, Nairobi",
+  "announcement": "",
+  "footer_text": "Licensed pharmaceutical wholesale distributor and regulatory consultancy serving pharmacies, hospitals, and clinics across East and Central Africa.",
+  "business_hours": [
+    { "days": "Monday – Friday", "hours": "8:00 AM – 5:30 PM EAT" },
+    { "days": "Saturday", "hours": "9:00 AM – 1:00 PM EAT" },
+    { "days": "Sunday & Public Holidays", "hours": "Closed" }
+  ]
+}

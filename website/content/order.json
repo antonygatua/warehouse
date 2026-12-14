@@ -1,0 +1,18 @@
+{
+  "header": {
+    "label": "Place an order",
+    "title": "Build your order",
+    "text": "Choose your products and quantities, tell us where to deliver, and attach a prescription if your order includes prescription-only medicines. We’ll confirm availability and pricing on WhatsApp."
+  },
+  "prescription": {
+    "title": "Prescription",
+    "text": "Upload a clear photo or PDF of a valid prescription. Prescription-only (Rx) medicines are only supplied against a valid prescription or to authorised buyers.",
+    "required_note": "Your order includes prescription-only items, so a prescription is required for individual orders."
+  },
+  "success": {
+    "title": "Your order is ready to send",
+    "text": "WhatsApp has opened with your order details. Please press send in WhatsApp — our team will confirm availability, pricing and delivery.",
+    "prescription_note": "Remember to attach your prescription in the same WhatsApp chat so our pharmacist can verify it."
+  },
+  "consent": "I confirm the details above are correct and agree to be contacted about this order."
+}

@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-on-surface font-body antialiased; }
+  ::selection { @apply bg-accent-soft text-on-secondary; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  }
+
+  /* Shared building blocks */
+  .wrap { @apply max-w-container mx-auto px-6; }
+  .eyebrow { @apply font-label text-label text-on-surface-variant uppercase; }
+  .h-display { @apply font-display text-display-mobile lg:text-display text-on-surface text-balance; }
+  .h-headline { @apply font-headline text-headline-mobile lg:text-headline text-on-surface text-balance; }
+  .lead { @apply font-body text-body-lg text-on-surface-variant max-w-prose text-pretty; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2.5 h-12 px-7 rounded-full font-button text-button whitespace-nowrap transition duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-primary text-on-primary hover:bg-primary/90; }
+  .btn-wa { @apply btn bg-whatsapp text-primary hover:scale-[1.02]; }
+  .btn-outline { @apply btn border border-primary text-primary bg-transparent hover:bg-surface-variant; }
+  .btn-sm { @apply h-10 px-4; }
+  .link-arrow { @apply inline-flex items-center gap-2 font-button text-button text-primary hover:text-secondary transition-colors duration-state-change; }
+
+  .card { @apply bg-surface border border-outline rounded-lg; }
+  .chip { @apply inline-flex items-center px-3 py-1 rounded-full bg-accent-soft text-on-secondary font-label text-label uppercase; }
+  .chip-rx { @apply inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-variant border border-outline font-label text-label text-on-surface uppercase; }
+
+  .field-label { @apply block font-body text-body-sm font-semibold text-on-surface mb-2; }
+  .field { @apply form-input w-full h-12 px-4 rounded-sm bg-background border border-outline font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/30; }
+  .field-area { @apply form-textarea w-full px-4 py-3 rounded-sm bg-background border border-outline font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/30; }
+  .field-select { @apply form-select w-full h-12 pl-4 pr-10 rounded-sm bg-background border border-outline font-body text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/30; }
+
+  .nav-link { @apply font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change; }
+  .nav-link[aria-current='page'] { @apply text-on-surface font-semibold; }
+
+  /* Image placeholder used until real photos are uploaded through the CMS */
+  .ph { @apply w-full h-full flex items-center justify-center relative overflow-hidden bg-surface-variant; }
+}
+
+/* Content fades in once the CMS content has loaded */
+body.is-loading main { opacity: 0; }
+main { transition: opacity 250ms ease-out; }
+
+/* Core-value cards cycle through the four brand capsule colours */
+.values-grid > article:nth-of-type(4n + 1) .value-capsule { @apply bg-primary text-on-primary; }
+.values-grid > article:nth-of-type(4n + 2) .value-capsule { @apply bg-secondary text-on-secondary; }
+.values-grid > article:nth-of-type(4n + 3) .value-capsule { @apply bg-accent-soft border border-outline text-on-secondary; }
+.values-grid > article:nth-of-type(4n + 4) .value-capsule { @apply bg-tertiary text-on-surface; }

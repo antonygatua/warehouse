@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Warehouse Pharmaceuticals</title>
+  <meta name="description" content="About Warehouse Pharmaceuticals: our mission, core values and why healthcare providers across East and Central Africa partner with us.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..600,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/pages.js" defer></script>
+</head>
+<body class="is-loading" data-page="about" data-content="about">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Hero -->
+    <section class="bg-background py-16 lg:py-24">
+      <div class="wrap flex flex-col gap-12">
+        <div class="flex flex-col gap-4 max-w-4xl">
+          <span class="eyebrow" data-c="hero.label"></span>
+          <h1 class="h-display" data-c="hero.title"></h1>
+        </div>
+        <div class="aspect-[16/10] sm:aspect-[16/9] lg:aspect-[21/9] rounded-lg lg:rounded-full overflow-hidden border border-outline bg-surface-variant">
+          <img data-c-src="hero.image" data-icon="groups" alt="The Warehouse Pharmaceuticals team" class="w-full h-full object-cover" hidden>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission -->
+    <section class="bg-surface-variant border-y border-outline py-24 lg:py-section">
+      <div class="wrap flex flex-col gap-8">
+        <div class="flex items-center gap-3" aria-hidden="true">
+          <span class="w-8 h-3 rounded-full bg-primary"></span>
+          <span class="w-8 h-3 rounded-full bg-secondary"></span>
+          <span class="w-8 h-3 rounded-full bg-accent-soft border border-outline"></span>
+          <span class="w-8 h-3 rounded-full bg-tertiary"></span>
+        </div>
+        <span class="eyebrow" data-c="mission.label"></span>
+        <blockquote class="font-headline text-[24px] leading-[1.35] lg:text-[32px] text-on-surface max-w-5xl text-pretty" data-c="mission.text"></blockquote>
+      </div>
+    </section>
+
+    <!-- Core values -->
+    <section class="bg-background py-24 lg:py-section">
+      <div class="wrap flex flex-col gap-12">
+        <div class="flex flex-col gap-3 max-w-xl">
+          <span class="eyebrow" data-c="values.label"></span>
+          <h2 class="h-headline" data-c="values.title"></h2>
+        </div>
+        <div class="values-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch" data-list="values.items">
+          <template>
+            <article class="card p-7 flex flex-col gap-4 h-full">
+              <div class="value-capsule w-12 h-6 rounded-full flex items-center justify-center" aria-hidden="true"><span class="w-2 h-2 rounded-full bg-current"></span></div>
+              <h3 class="font-title text-title text-on-surface" data-i="title"></h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-i="text"></p>
+            </article>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why partner -->
+    <section class="bg-surface-variant py-24 lg:py-section">
+      <div class="wrap grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-8">
+          <div class="flex flex-col gap-3">
+            <span class="eyebrow" data-c="why.label"></span>
+            <h2 class="h-headline" data-c="why.title"></h2>
+          </div>
+          <ul class="flex flex-col gap-6" data-list="why.items">
+            <template>
+              <li class="flex gap-4">
+                <span class="material-symbols-outlined text-secondary text-[28px] shrink-0" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-body text-body-lg font-semibold text-on-surface" data-i="title"></h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-i="text"></p>
+                </div>
+              </li>
+            </template>
+          </ul>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="aspect-[4/3] rounded-lg overflow-hidden border border-outline bg-background">
+            <img data-c-src="why.image" data-icon="warehouse" alt="Warehouse Pharmaceuticals distribution hub" class="w-full h-full object-cover" hidden>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-primary text-on-primary py-24">
+      <div class="wrap flex flex-col items-center text-center gap-6">
+        <h2 class="font-headline text-headline-mobile lg:text-headline text-on-primary text-balance" data-c="cta.title"></h2>
+        <p class="font-body text-body-lg text-on-primary/80 max-w-xl text-pretty" data-c="cta.text"></p>
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <a data-wa href="#" target="_blank" rel="noopener" class="btn-wa focus-visible:ring-offset-primary"><svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg><span>Chat with us on WhatsApp</span></a>
+          <a href="contact.html" class="btn border border-on-primary/40 text-on-primary hover:bg-on-primary/10 focus-visible:ring-offset-primary">Send an enquiry</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

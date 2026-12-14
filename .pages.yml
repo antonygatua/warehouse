@@ -1,0 +1,399 @@
+# Pages CMS configuration — https://pagescms.org
+# Lets the team edit the website's text, products and images without touching code.
+# Every save is a commit to `main`; GitHub Pages redeploys the site in about a minute.
+
+media:
+  input: website/assets/uploads
+  output: /assets/uploads
+  categories: [image]
+  maxsize: 5MB
+  rename: safe
+
+content:
+  # ---------------------------------------------------------------- Site-wide
+  - name: site
+    label: Site settings & contacts
+    type: file
+    path: website/content/site.json
+    fields:
+      - { name: company_name, label: Company name, type: string, required: true }
+      - name: announcement
+        label: Announcement bar
+        type: string
+        description: Short message shown in a bar at the top of every page (e.g. holiday hours). Leave empty to hide it.
+      - name: whatsapp_number
+        label: WhatsApp number (international format)
+        type: string
+        required: true
+        description: "Digits only, country code first, no + or spaces. Example: `254712345678`"
+        pattern: { regex: '^[0-9]{10,15}$', message: Digits only, including the country code (e.g. 254712345678) }
+      - name: whatsapp_greeting
+        label: Default WhatsApp message
+        type: text
+        description: Pre-filled text when someone taps a general WhatsApp button.
+      - { name: phone_display, label: Phone number (as shown on the site), type: string }
+      - name: phone_link
+        label: Phone number for the call link
+        type: string
+        description: "International format, e.g. `+254712345678`"
+      - { name: email, label: Email address, type: string }
+      - { name: address, label: Physical address, type: string }
+      - name: map_query
+        label: Google Maps search text
+        type: string
+        description: What to search for on the map on the Contact page.
+      - { name: footer_text, label: Footer description, type: text }
+      - name: business_hours
+        label: Business hours
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: '{fields.days}: {fields.hours}' }
+        fields:
+          - { name: days, label: Days, type: string }
+          - { name: hours, label: Hours, type: string }
+
+  # ---------------------------------------------------------------- Home
+  - name: home
+    label: Home page
+    type: file
+    path: website/content/home.json
+    fields:
+      - name: hero
+        label: Hero (top of page)
+        type: object
+        fields:
+          - { name: label, label: Small label above the headline, type: string }
+          - { name: title, label: Headline, type: text, required: true }
+          - { name: subtitle, label: Sub-headline, type: text }
+          - { name: badge, label: Floating badge text, type: string }
+          - { name: image, label: Hero photo (portrait works best), type: image }
+      - name: trust
+        label: Trust strip
+        type: object
+        list:
+          max: 4
+          collapsible: { collapsed: true, summary: '{fields.text}' }
+        fields:
+          - name: icon
+            label: Icon
+            type: string
+            description: "A [Material Symbols](https://fonts.google.com/icons) icon name, e.g. `verified_user`"
+          - { name: text, label: Text, type: string }
+      - name: intro
+        label: Who we are
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Heading, type: text }
+          - { name: text, label: Paragraph, type: text }
+      - name: services
+        label: Services section
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
+          - name: cards
+            label: Service cards
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{fields.title}' }
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Description, type: text }
+              - { name: image, label: Photo, type: image }
+              - { name: icon, label: Placeholder icon (used when there is no photo), type: string }
+              - { name: link, label: Link, type: string }
+      - name: featured
+        label: Featured products heading
+        type: object
+        description: Choose which products appear here by ticking **Featured** on the product in *Products*.
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
+      - name: steps
+        label: How ordering works
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
+          - name: items
+            label: Steps
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{index}. {fields.title}' }
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+      - name: serve
+        label: Who we serve
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
+          - name: items
+            label: Customer types
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{fields.title}' }
+            fields:
+              - { name: icon, label: Icon (Material Symbols name), type: string }
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+      - name: coverage
+        label: Regional coverage
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Paragraph, type: text }
+          - { name: countries, label: Countries, type: string, list: true }
+      - name: cta
+        label: Closing call-to-action
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Text, type: text }
+
+  # ---------------------------------------------------------------- About
+  - name: about
+    label: About Us page
+    type: file
+    path: website/content/about.json
+    fields:
+      - name: hero
+        label: Hero
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Headline, type: text }
+          - { name: image, label: Wide team / office photo, type: image }
+      - name: mission
+        label: Mission
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: text, label: Mission statement, type: text }
+      - name: values
+        label: Core values
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
+          - name: items
+            label: Values
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{fields.title}' }
+            fields:
+              - { name: title, label: Value, type: string }
+              - { name: text, label: Description, type: text }
+      - name: why
+        label: Why partner with us
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
+          - { name: image, label: Photo, type: image }
+          - name: items
+            label: Reasons
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{fields.title}' }
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+      - name: cta
+        label: Closing call-to-action
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Text, type: text }
+
+  # ---------------------------------------------------------------- Services
+  - name: services
+    label: Commercial Services page
+    type: file
+    path: website/content/services.json
+    fields:
+      - name: header
+        label: Page header
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Headline, type: text }
+          - { name: text, label: Introduction, type: text }
+      - name: distribution
+        label: Distribution & Supply
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
+          - { name: summary, label: One-line summary (top card), type: string }
+          - { name: text, label: Introduction, type: text }
+          - { name: image, label: Photo, type: image }
+          - name: items
+            label: Services
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{fields.title}' }
+            fields:
+              - { name: icon, label: Icon (Material Symbols name), type: string }
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Description, type: text }
+          - { name: closing, label: Closing sentence, type: text }
+      - name: regulatory
+        label: Regulatory Consultancy
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
+          - { name: summary, label: One-line summary (top card), type: string }
+          - { name: text, label: Introduction, type: text }
+          - { name: image, label: Photo, type: image }
+          - name: items
+            label: Services
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{fields.title}' }
+            fields:
+              - { name: icon, label: Icon (Material Symbols name), type: string }
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Description, type: text }
+          - { name: closing, label: Closing sentence, type: text }
+      - name: process
+        label: How to work with us
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
+          - name: steps
+            label: Steps
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{index}. {fields.title}' }
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+      - name: cta
+        label: Closing call-to-action
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Text, type: text }
+
+  # ---------------------------------------------------------------- Products
+  - name: products
+    label: Products
+    type: file
+    path: website/content/products.json
+    fields:
+      - name: page
+        label: Catalogue page text
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Headline, type: text }
+          - { name: text, label: Introduction, type: text }
+          - { name: notice, label: Notice bar (regulatory note), type: text }
+          - { name: detail_disclaimer, label: Disclaimer under each product, type: text }
+          - { name: sourcing_title, label: '"Source on request" heading', type: string }
+          - { name: sourcing_text, label: '"Source on request" text', type: text }
+      - name: products
+        label: Product list
+        type: object
+        description: The order here is the default order on the website. Drag to reorder.
+        list:
+          collapsible: { collapsed: true, summary: '{fields.name} · {fields.category}' }
+        fields:
+          - { name: name, label: Product name, type: string, required: true }
+          - name: category
+            label: Category
+            type: select
+            options:
+              values:
+                - Pain & Inflammation
+                - Cold & Flu
+                - Antifungals
+                - Gastrointestinal
+                - Neurology
+                - Respiratory
+                - Vitamins & Supplements
+                - Topicals
+                - Pharmacy Records
+                - Other
+          - name: rx
+            label: Prescription-only (Rx)
+            type: boolean
+            description: Individual buyers must upload a prescription to order this product.
+          - { name: featured, label: Feature on the home page, type: boolean }
+          - { name: in_stock, label: In stock, type: boolean, default: true }
+          - { name: short, label: Short description (product card), type: string }
+          - name: description
+            label: Full description (product page)
+            type: text
+            description: Must be consistent with the approved product labelling.
+          - { name: image, label: Main product photo, type: image }
+          - name: gallery
+            label: More photos
+            type: image
+            options: { multiple: { max: 6 } }
+          - { name: pack_size, label: Pack size, type: string }
+          - { name: dosage_form, label: Dosage form, type: string }
+          - { name: strength, label: Strength, type: string }
+          - { name: storage, label: Storage, type: string }
+
+  # ---------------------------------------------------------------- Order
+  - name: order
+    label: Order page
+    type: file
+    path: website/content/order.json
+    fields:
+      - name: header
+        label: Page header
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Headline, type: string }
+          - { name: text, label: Introduction, type: text }
+      - name: prescription
+        label: Prescription section
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Instructions, type: text }
+          - { name: required_note, label: Note when a prescription is required, type: text }
+      - name: success
+        label: After the order is sent
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: prescription_note, label: Reminder to send the prescription, type: text }
+      - { name: consent, label: Consent checkbox text, type: text }
+
+  # ---------------------------------------------------------------- Contact
+  - name: contact
+    label: Contact page
+    type: file
+    path: website/content/contact.json
+    fields:
+      - name: header
+        label: Page header
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Headline, type: string }
+      - name: form
+        label: Enquiry form
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Introduction, type: text }
+          - { name: enquiry_types, label: Enquiry types, type: string, list: true }
+          - { name: success, label: Message after sending, type: text }
+      - name: map
+        label: Map section
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
