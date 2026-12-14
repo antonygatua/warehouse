@@ -146,7 +146,16 @@ content:
           - { name: label, label: Small label, type: string }
           - { name: title, label: Heading, type: string }
           - { name: text, label: Paragraph, type: text }
-          - { name: countries, label: Countries, type: string, list: true }
+          - name: countries
+            label: Countries
+            type: string
+            list: true
+            description: Countries listed here are also shaded on the live map (use the country's normal English name).
+          - name: map_switch_seconds
+            label: Switch maps every (seconds)
+            type: number
+            default: 5
+            description: How often the coverage section swaps between the drawn map and the live map. Use 300 for 5 minutes, or 0 to stop switching automatically.
       - name: cta
         label: Closing call-to-action
         type: object

@@ -10,7 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..600,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/vendor/leaflet/leaflet.js" defer></script>
   <script src="assets/js/app.js" defer></script>
   <script src="assets/js/pages.js" defer></script>
 </head>
@@ -174,8 +176,17 @@
     <section class="bg-surface-variant py-24 lg:py-section">
       <div class="wrap grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-6">
-          <div class="bg-background border border-outline rounded-lg p-8 flex items-center justify-center">
-            <svg viewBox="0 0 460 420" class="w-full max-w-md h-auto" role="img" aria-label="Map of East and Central Africa highlighting the countries we serve">
+          <div id="coverage-maps" class="flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div role="tablist" aria-label="Map view" class="inline-flex p-1 rounded-full bg-background border border-outline">
+                <button type="button" role="tab" id="tab-drawn" data-view="drawn" aria-selected="true" aria-controls="panel-drawn" class="map-tab"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">public</span>Region overview</button>
+                <button type="button" role="tab" id="tab-real" data-view="real" aria-selected="false" aria-controls="panel-real" class="map-tab"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>Live map</button>
+              </div>
+              <div class="h-1 w-24 rounded-full bg-outline/60 overflow-hidden" aria-hidden="true"><div id="map-timer" class="h-full w-0 bg-secondary rounded-full"></div></div>
+            </div>
+            <div class="relative isolate aspect-[460/420] bg-background border border-outline rounded-lg overflow-hidden">
+              <div id="panel-drawn" role="tabpanel" aria-labelledby="tab-drawn" data-panel="drawn" class="map-panel absolute inset-0 p-6 sm:p-8 flex items-center justify-center">
+            <svg viewBox="0 0 460 420" class="w-full h-full max-w-md" role="img" aria-label="Map of East and Central Africa highlighting the countries we serve">
               <path d="M55,60 L145,45 L220,35 L310,55 L380,105 L405,190 L385,295 L325,365 L235,385 L155,365 L75,320 L40,210 Z" fill="#EFE7DB" stroke="#D9CBB7" stroke-width="1.5"/>
               <path d="M75,145 L155,130 L195,155 L205,235 L185,305 L125,315 L75,270 L65,195 Z" fill="#52C2B6" fill-opacity="0.65" stroke="#1A203F" stroke-width="1.5"/>
               <path d="M165,75 L255,70 L275,115 L235,145 L175,140 L155,115 Z" fill="#52C2B6" fill-opacity="0.7" stroke="#1A203F" stroke-width="1.5"/>
@@ -193,6 +204,11 @@
               <text x="292" y="155" fill="#1A203F" font-family="Manrope, sans-serif" font-size="11" font-weight="600">Kenya</text>
               <text x="255" y="282" fill="#1A203F" font-family="Manrope, sans-serif" font-size="11" font-weight="600">Tanzania</text>
             </svg>
+              </div>
+              <div id="panel-real" role="tabpanel" aria-labelledby="tab-real" data-panel="real" class="map-panel absolute inset-0 opacity-0 pointer-events-none" aria-hidden="true">
+                <div id="real-map" class="w-full h-full" aria-label="Interactive map of the countries we serve"></div>
+              </div>
+            </div>
           </div>
         </div>
         <div class="lg:col-span-6 flex flex-col gap-6">

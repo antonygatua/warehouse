@@ -23,6 +23,7 @@ What the team can change:
 |---|---|
 | Site settings | WhatsApp number, phone, email, address, business hours, **announcement bar** |
 | Home / About / Services / Contact / Order pages | Every heading, paragraph, list item and photo |
+| Home → Regional coverage | Countries (also shaded on the live map) and how often the drawn map and live map swap (`Switch maps every (seconds)`, 0 = never) |
 | Products | Add / remove / reorder products, category, Rx flag, featured on home, in stock, descriptions, photos |
 
 Photos uploaded in the CMS are stored in `website/assets/uploads/`. Until a photo is uploaded, the site shows a branded placeholder.

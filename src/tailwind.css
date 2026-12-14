@@ -66,3 +66,15 @@ main { transition: opacity 250ms ease-out; }
 .values-grid > article:nth-of-type(4n + 2) .value-capsule { @apply bg-secondary text-on-secondary; }
 .values-grid > article:nth-of-type(4n + 3) .value-capsule { @apply bg-accent-soft border border-outline text-on-secondary; }
 .values-grid > article:nth-of-type(4n + 4) .value-capsule { @apply bg-tertiary text-on-surface; }
+
+/* Regional coverage: drawn map <-> live map */
+.map-tab { @apply inline-flex items-center gap-1.5 h-9 px-4 rounded-full font-button text-[13px] text-on-surface-variant transition-colors duration-state-change hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary; }
+.map-tab[aria-selected='true'] { @apply bg-primary text-on-primary; }
+.map-panel { transition: opacity 700ms cubic-bezier(0.2, 0, 0, 1); }
+#real-map.leaflet-container { @apply bg-background font-body; }
+/* Mute the OpenStreetMap colours so the basemap sits in the warm sand palette */
+#real-map .leaflet-tile-pane { filter: grayscale(1) sepia(0.25) brightness(1.04) contrast(0.88); }
+.leaflet-tooltip.wp-tip { @apply bg-surface text-on-surface border border-outline rounded-full px-3 py-1 font-body text-[12px] font-semibold shadow-sm; }
+.leaflet-tooltip.wp-tip::before { display: none; }
+.leaflet-tooltip.wp-hub { @apply bg-primary text-on-primary border-primary; }
+.leaflet-control-attribution { @apply font-body text-[10px]; }

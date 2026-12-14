@@ -7,10 +7,22 @@
     "image": ""
   },
   "trust": [
-    { "icon": "verified_user", "text": "Licensed pharmaceutical distributor" },
-    { "icon": "fact_check", "text": "Good Distribution Practice" },
-    { "icon": "policy", "text": "Regulatory expertise" },
-    { "icon": "public", "text": "East & Central Africa coverage" }
+    {
+      "icon": "verified_user",
+      "text": "Licensed pharmaceutical distributor"
+    },
+    {
+      "icon": "fact_check",
+      "text": "Good Distribution Practice"
+    },
+    {
+      "icon": "policy",
+      "text": "Regulatory expertise"
+    },
+    {
+      "icon": "public",
+      "text": "East & Central Africa coverage"
+    }
   ],
   "intro": {
     "label": "Who we are",
@@ -45,26 +57,60 @@
     "label": "How ordering works",
     "title": "Simple procurement in three steps",
     "items": [
-      { "title": "Browse the catalogue", "text": "Review our essential formulations and bulk supply options tailored for clinical and retail dispensing." },
-      { "title": "Send your order", "text": "Build your order on the website or message our Nairobi desk on WhatsApp with your product list and quantities. Attach a prescription where required." },
-      { "title": "We confirm and deliver", "text": "Receive prompt batch verification, proforma invoicing, and GDP-compliant dispatch to your doorstep." }
+      {
+        "title": "Browse the catalogue",
+        "text": "Review our essential formulations and bulk supply options tailored for clinical and retail dispensing."
+      },
+      {
+        "title": "Send your order",
+        "text": "Build your order on the website or message our Nairobi desk on WhatsApp with your product list and quantities. Attach a prescription where required."
+      },
+      {
+        "title": "We confirm and deliver",
+        "text": "Receive prompt batch verification, proforma invoicing, and GDP-compliant dispatch to your doorstep."
+      }
     ]
   },
   "serve": {
     "label": "Who we serve",
     "title": "Built for healthcare providers",
     "items": [
-      { "icon": "local_pharmacy", "title": "Pharmacies", "text": "Consistent wholesale stock replenishment for community and retail pharmacies." },
-      { "icon": "local_hospital", "title": "Hospitals", "text": "Scheduled bulk procurement and batch-tracked supply for inpatient wards." },
-      { "icon": "medical_services", "title": "Clinics", "text": "Agile, right-sized orders for outpatient centres and specialist practices." },
-      { "icon": "inventory_2", "title": "Healthcare Institutions & Distributors", "text": "Cross-border wholesale partnerships and regulatory dossier support." }
+      {
+        "icon": "local_pharmacy",
+        "title": "Pharmacies",
+        "text": "Consistent wholesale stock replenishment for community and retail pharmacies."
+      },
+      {
+        "icon": "local_hospital",
+        "title": "Hospitals",
+        "text": "Scheduled bulk procurement and batch-tracked supply for inpatient wards."
+      },
+      {
+        "icon": "medical_services",
+        "title": "Clinics",
+        "text": "Agile, right-sized orders for outpatient centres and specialist practices."
+      },
+      {
+        "icon": "inventory_2",
+        "title": "Healthcare Institutions & Distributors",
+        "text": "Cross-border wholesale partnerships and regulatory dossier support."
+      }
     ]
   },
   "coverage": {
     "label": "Regional coverage",
     "title": "Reliable supply across the region",
     "text": "From our central distribution hub in Kilimani, Nairobi, we coordinate compliant pharmaceutical logistics and regulatory clearances across East and Central Africa.",
-    "countries": ["Kenya", "Uganda", "Tanzania", "Rwanda", "Burundi", "South Sudan", "DR Congo"]
+    "countries": [
+      "Kenya",
+      "Uganda",
+      "Tanzania",
+      "Rwanda",
+      "Burundi",
+      "South Sudan",
+      "DR Congo"
+    ],
+    "map_switch_seconds": 5
   },
   "cta": {
     "title": "Ready to place an order?",
