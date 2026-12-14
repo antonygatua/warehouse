@@ -18,7 +18,7 @@
   <div id="site-header"></div>
 
   <main>
-    <section class="bg-surface-variant border-b border-outline py-14 lg:py-16">
+    <section class="deco bg-surface-variant border-b border-outline py-14 lg:py-16">
       <div class="wrap flex flex-col gap-4">
         <span class="eyebrow" data-c="header.label"></span>
         <h1 class="h-display" data-c="header.title"></h1>
@@ -52,7 +52,7 @@
             <!-- 2. Customer -->
             <fieldset class="card p-6 sm:p-8 flex flex-col gap-6">
               <legend class="sr-only">Your details</legend>
-              <h2 class="flex items-center gap-3 font-title text-title text-on-surface"><span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-button text-button shrink-0">2</span>Your details</h2>
+              <h2 class="flex items-center gap-3 font-title text-title text-on-surface"><span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-secondary text-primary font-button text-button shrink-0">2</span>Your details</h2>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Who is ordering?">
                 <label class="buyer-opt card p-5 flex items-start gap-3 cursor-pointer has-[:checked]:border-primary has-[:checked]:ring-1 has-[:checked]:ring-primary">
                   <input type="radio" name="buyer" value="individual" checked class="form-radio mt-1 text-primary focus:ring-secondary">
@@ -75,11 +75,11 @@
               </div>
             </fieldset>
 
-            <!-- 3. Prescription -->
-            <fieldset class="card p-6 sm:p-8 flex flex-col gap-5">
+            <!-- 3. Prescription (individual orders only) -->
+            <fieldset id="rx-step" class="card p-6 sm:p-8 flex flex-col gap-5">
               <legend class="sr-only">Prescription</legend>
               <div class="flex flex-wrap items-center justify-between gap-3">
-                <h2 class="flex items-center gap-3 font-title text-title text-on-surface"><span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-button text-button shrink-0">3</span><span data-c="prescription.title"></span></h2>
+                <h2 class="flex items-center gap-3 font-title text-title text-on-surface"><span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-tertiary text-primary font-button text-button shrink-0">3</span><span data-c="prescription.title"></span></h2>
                 <span id="rx-badge" class="chip-rx"></span>
               </div>
               <p class="font-body text-body-md text-on-surface-variant" data-c="prescription.text"></p>
@@ -109,7 +109,7 @@
                 <div class="flex justify-between gap-4"><dt class="text-on-surface-variant">Products</dt><dd id="sum-lines" class="text-on-surface font-semibold tabular-nums">0</dd></div>
                 <div class="flex justify-between gap-4"><dt class="text-on-surface-variant">Total quantity</dt><dd id="sum-qty" class="text-on-surface font-semibold tabular-nums">0</dd></div>
                 <div class="flex justify-between gap-4"><dt class="text-on-surface-variant">Prescription items</dt><dd id="sum-rx" class="text-on-surface font-semibold tabular-nums">0</dd></div>
-                <div class="flex justify-between gap-4"><dt class="text-on-surface-variant">Prescription attached</dt><dd id="sum-file" class="text-on-surface font-semibold">No</dd></div>
+                <div id="sum-file-row" class="flex justify-between gap-4"><dt class="text-on-surface-variant">Prescription attached</dt><dd id="sum-file" class="text-on-surface font-semibold">No</dd></div>
               </dl>
               <p class="font-body text-body-sm text-on-surface-variant border-t border-outline pt-4">Prices and availability are confirmed by our team on WhatsApp before dispatch.</p>
               <label class="flex gap-3 items-start font-body text-body-sm text-on-surface cursor-pointer">

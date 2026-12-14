@@ -21,7 +21,7 @@
 
   <main>
     <!-- Hero -->
-    <section class="bg-background py-16 lg:py-24">
+    <section class="deco bg-background py-16 lg:py-24">
       <div class="wrap grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-7 flex flex-col items-start gap-6">
           <span class="eyebrow" data-c="hero.label"></span>
@@ -50,14 +50,14 @@
     </section>
 
     <!-- Trust strip -->
-    <section class="bg-surface-variant border-y border-outline py-10">
-      <div class="wrap grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-list="trust">
+    <section class="bg-primary py-10">
+      <div class="wrap tones tones-on-dark grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-list="trust">
         <template>
           <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-full bg-surface border border-outline flex items-center justify-center shrink-0 text-secondary">
+            <div class="tone w-12 h-12 rounded-full flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined" aria-hidden="true" data-i="icon"></span>
             </div>
-            <span class="font-button text-button text-on-surface" data-i="text"></span>
+            <span class="font-button text-button text-on-primary" data-i="text"></span>
           </div>
         </template>
       </div>
@@ -93,9 +93,9 @@
           <span class="eyebrow" data-c="services.label"></span>
           <h2 class="h-headline" data-c="services.title"></h2>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch" data-list="services.cards">
+        <div class="tones grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch" data-list="services.cards">
           <template>
-            <article class="card overflow-hidden flex flex-col h-full transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5">
+            <article class="tone-card card overflow-hidden flex flex-col h-full transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5">
               <div class="aspect-[16/10] bg-background overflow-hidden">
                 <img data-i-src="image" data-i-icon="icon" alt="" class="w-full h-full object-cover" hidden>
               </div>
@@ -127,16 +127,16 @@
     </section>
 
     <!-- How ordering works -->
-    <section class="bg-surface-variant py-24 lg:py-section">
+    <section class="deco deco-left bg-accent-soft py-24 lg:py-section">
       <div class="wrap flex flex-col gap-12">
         <div class="flex flex-col gap-3 max-w-xl">
           <span class="eyebrow" data-c="steps.label"></span>
           <h2 class="h-headline" data-c="steps.title"></h2>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8" data-list="steps.items">
+        <div class="tones grid grid-cols-1 md:grid-cols-3 gap-8" data-list="steps.items">
           <template>
-            <div class="card p-8 flex flex-col gap-5">
-              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent-soft text-on-secondary font-button text-button" data-i-n></span>
+            <div class="tone-card card p-8 flex flex-col gap-5">
+              <span class="tone inline-flex items-center justify-center w-10 h-10 rounded-full font-button text-button" data-i-n></span>
               <div class="flex flex-col gap-2">
                 <h3 class="font-headline text-body-lg font-medium text-on-surface" data-i="title"></h3>
                 <p class="font-body text-body-md text-on-surface-variant text-pretty" data-i="text"></p>
@@ -158,10 +158,10 @@
           <span class="eyebrow" data-c="serve.label"></span>
           <h2 class="h-headline" data-c="serve.title"></h2>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch" data-list="serve.items">
+        <div class="tones grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch" data-list="serve.items">
           <template>
-            <a href="contact.html" class="card p-6 flex flex-col gap-4 h-full transition-colors duration-state-change hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
-              <div class="w-12 h-12 rounded-full bg-accent-soft text-secondary flex items-center justify-center">
+            <a href="contact.html" class="tone-card card p-6 flex flex-col gap-4 h-full transition-colors duration-state-change hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <div class="tone w-12 h-12 rounded-full flex items-center justify-center">
                 <span class="material-symbols-outlined" aria-hidden="true" data-i="icon"></span>
               </div>
               <h3 class="font-title text-title text-on-surface" data-i="title"></h3>
@@ -223,7 +223,7 @@
     </section>
 
     <!-- CTA band -->
-    <section class="bg-primary text-on-primary py-24">
+    <section class="deco deco-dark bg-primary text-on-primary py-24">
       <div class="wrap flex flex-col items-center text-center gap-6">
         <h2 class="font-headline text-headline-mobile lg:text-headline text-on-primary text-balance" data-c="cta.title"></h2>
         <p class="font-body text-body-lg text-on-primary/80 max-w-xl text-pretty" data-c="cta.text"></p>

@@ -18,6 +18,12 @@ module.exports = {
         'on-surface-variant': '#6D6861',
         whatsapp: '#25D366',
         error: '#B3402E',
+        // Logo-derived tints & readable "ink" versions for small text
+        'secondary-ink': '#1F7268',
+        'tertiary-ink': '#3E7314',
+        'teal-soft': '#D3F0EB',
+        'lime-soft': '#EAF6DC',
+        'navy-soft': '#E6E8F1',
       },
       borderRadius: { sm: '8px', md: '16px', lg: '24px', full: '9999px' },
       spacing: { section: '120px', block: '48px', gutter: '24px', container: '1240px' },

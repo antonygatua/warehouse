@@ -226,7 +226,7 @@
     // Text
     $('#crumb-category').textContent = p.category || 'All products';
     $('#badges').innerHTML =
-      (p.category ? `<a href="products.html?category=${encodeURIComponent(p.category)}" class="chip px-3.5 py-1.5">${esc(p.category)}</a>` : '') +
+      (p.category ? `<a href="products.html?category=${encodeURIComponent(p.category)}" class="${WP.chipClass(p.category)} px-3.5 py-1.5">${esc(p.category)}</a>` : '') +
       (p.rx ? '<span class="chip-rx px-3.5 py-1.5">Rx – Prescription only</span>' : '') +
       (p.in_stock === false ? '<span class="chip-rx px-3.5 py-1.5 text-error">Out of stock</span>' : '');
     $('#product-name').textContent = p.name;

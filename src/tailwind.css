@@ -25,7 +25,9 @@
 
   /* Shared building blocks */
   .wrap { @apply max-w-container mx-auto px-6; }
-  .eyebrow { @apply font-label text-label text-on-surface-variant uppercase; }
+  /* Section labels: teal ink with a small lime capsule, like the logo */
+  .eyebrow { @apply inline-flex items-center gap-2.5 font-label text-label text-secondary-ink uppercase; }
+  .eyebrow::before { content: ''; @apply inline-block w-5 h-1.5 rounded-full bg-tertiary shrink-0; }
   .h-display { @apply font-display text-display-mobile lg:text-display text-on-surface text-balance; }
   .h-headline { @apply font-headline text-headline-mobile lg:text-headline text-on-surface text-balance; }
   .lead { @apply font-body text-body-lg text-on-surface-variant max-w-prose text-pretty; }
@@ -78,3 +80,43 @@ main { transition: opacity 250ms ease-out; }
 .leaflet-tooltip.wp-tip::before { display: none; }
 .leaflet-tooltip.wp-hub { @apply bg-primary text-on-primary border-primary; }
 .leaflet-control-attribution { @apply font-body text-[10px]; }
+
+/* ---------- Brand colour accents ---------- */
+
+/* Decorative logo capsules in the top-right corner of a section */
+.deco { position: relative; isolation: isolate; overflow: hidden; }
+.deco::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  right: -120px; top: -90px; width: 560px; height: 452px;
+  background: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420"%3E%3Cg transform="rotate%28-35 260 210%29"%3E%3Crect x="210" y="50" width="230" height="70" rx="35" fill="%2352C2B6" opacity=".28"/%3E%3Crect x="110" y="150" width="270" height="70" rx="35" fill="%237DC829" opacity=".22"/%3E%3Crect x="300" y="245" width="200" height="70" rx="35" fill="%231A203F" opacity=".08"/%3E%3Crect x="150" y="300" width="160" height="70" rx="35" fill="%23DCF1EC"/%3E%3C/g%3E%3C/svg%3E') no-repeat center / contain;
+}
+.deco-dark::after { background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420"%3E%3Cg transform="rotate%28-35 260 210%29"%3E%3Crect x="210" y="50" width="230" height="70" rx="35" fill="%2352C2B6" opacity=".28"/%3E%3Crect x="110" y="150" width="270" height="70" rx="35" fill="%237DC829" opacity=".22"/%3E%3Crect x="300" y="245" width="200" height="70" rx="35" fill="%23FFFFFF" opacity=".07"/%3E%3Crect x="150" y="300" width="160" height="70" rx="35" fill="%23DCF1EC" opacity=".16"/%3E%3C/g%3E%3C/svg%3E'); }
+.deco-left::after { right: auto; left: -160px; top: auto; bottom: -140px; transform: scaleX(-1); }
+@media (max-width: 640px) { .deco::after { width: 340px; height: 275px; right: -110px; top: -70px; opacity: .8; } }
+
+/* Lists cycle through the four logo colours: navy, teal, lime, mint */
+.tones > :nth-of-type(4n + 1) .tone { @apply bg-primary text-on-primary; }
+.tones > :nth-of-type(4n + 2) .tone { @apply bg-secondary text-primary; }
+.tones > :nth-of-type(4n + 3) .tone { @apply bg-tertiary text-primary; }
+.tones > :nth-of-type(4n + 4) .tone { @apply bg-accent-soft text-secondary-ink border border-secondary/40; }
+.tones > .tone-card { border-top-width: 4px; }
+.tones > .tone-card:nth-of-type(4n + 1) { border-top-color: #1A203F; }
+.tones > .tone-card:nth-of-type(4n + 2) { border-top-color: #52C2B6; }
+.tones > .tone-card:nth-of-type(4n + 3) { border-top-color: #7DC829; }
+.tones > .tone-card:nth-of-type(4n + 4) { border-top-color: #9ADCD2; }
+
+/* Category tags take a tint from the logo palette */
+.chip-t0 { @apply bg-accent-soft text-secondary-ink; }
+.chip-t1 { @apply bg-lime-soft text-tertiary-ink; }
+.chip-t2 { @apply bg-navy-soft text-primary; }
+.chip-t3 { @apply bg-teal-soft text-primary; }
+
+/* Four-colour capsule stripe (header top, footer top) */
+.brand-stripe { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; height: 4px; }
+.brand-stripe > :nth-child(1) { background: #1A203F; }
+.brand-stripe > :nth-child(2) { background: #52C2B6; }
+.brand-stripe > :nth-child(3) { background: #DCF1EC; }
+.brand-stripe > :nth-child(4) { background: #7DC829; }
+
+/* On navy bands the first (navy) tone becomes white so it stays visible */
+.tones-on-dark > :nth-of-type(4n + 1) .tone { @apply bg-on-primary text-primary; }

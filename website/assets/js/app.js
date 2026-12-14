@@ -256,6 +256,9 @@
     return { page: data.page || {}, list };
   };
 
+  // Each category gets one of four logo-colour tints (stable per category name)
+  WP.chipClass = (category) => `chip chip-t${hash(category) % 4}`;
+
   WP.productUrl = (p) => `product.html?p=${encodeURIComponent(p.slug)}`;
 
   WP.productImage = (p, cls = 'w-full h-full object-cover') =>
@@ -267,7 +270,7 @@
       <div class="flex flex-col gap-4">
         <a href="${url}" class="block aspect-[4/3] bg-surface-variant rounded-md overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary" tabindex="-1" aria-hidden="true">${WP.productImage(p)}</a>
         <div class="flex items-center justify-between gap-2 min-h-[26px]">
-          ${p.category ? `<span class="chip">${esc(p.category)}</span>` : '<span></span>'}
+          ${p.category ? `<span class="${WP.chipClass(p.category)}">${esc(p.category)}</span>` : '<span></span>'}
           ${p.rx ? '<span class="chip-rx" title="Prescription-only medicine">Rx</span>' : ''}
         </div>
         <div class="flex flex-col gap-1.5">
@@ -316,6 +319,7 @@
       header.outerHTML = `
       ${s.announcement ? `<div class="bg-accent-soft border-b border-outline"><div class="wrap py-2.5 flex items-center justify-center gap-2 text-center font-body text-body-sm text-on-secondary">${icon('campaign', 'text-[18px] text-secondary shrink-0')}<span>${esc(s.announcement)}</span></div></div>` : ''}
       <header class="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-outline">
+        <div class="brand-stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
         <div class="wrap h-20 flex items-center justify-between gap-6">
           <a href="index.html" class="flex items-center shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
             <img src="assets/img/logo.png" alt="${esc(s.company_name || 'Warehouse Pharmaceuticals')}" class="h-10 w-auto object-contain" width="114" height="40">
@@ -349,7 +353,8 @@
     const footer = document.getElementById('site-footer');
     if (footer) {
       footer.outerHTML = `
-      <footer class="bg-primary text-on-primary pt-16 pb-24">
+      <div class="brand-stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <footer class="deco deco-dark deco-left bg-primary text-on-primary pt-16 pb-24">
         <div class="wrap grid grid-cols-1 md:grid-cols-12 gap-12">
           <div class="md:col-span-5 flex flex-col gap-4 items-start">
             <img src="assets/img/logo-white.png" alt="${esc(s.company_name)}" class="h-11 w-auto object-contain" width="125" height="44">

@@ -87,6 +87,9 @@
         el.hidden = !biz;
         el.querySelectorAll('input').forEach((i) => (i.required = biz));
       });
+      // Business / facility orders don't upload a prescription
+      $('#rx-step').hidden = biz;
+      $('#sum-file-row').hidden = biz;
       updateSummary();
     }
     form.querySelectorAll('[name="buyer"]').forEach((r) => r.addEventListener('change', updateBuyer));
@@ -204,11 +207,9 @@
         'Items:',
         ...items,
         '',
-        files.length
+        d.buyer === 'individual' && files.length
           ? `Prescription: ${files.length} file${files.length > 1 ? 's' : ''} (${files.map((f) => f.name).join(', ')}) — I will attach ${files.length > 1 ? 'them' : 'it'} in this chat.`
-          : rxItems().length
-            ? 'Prescription: not attached (business order).'
-            : null,
+          : null,
       ];
       return lines.filter((l) => l !== null).join('\n');
     }
@@ -258,11 +259,11 @@
 
       // Step 2 will send { ref, d, items, files } to the internal system here.
       window.open(link, '_blank', 'noopener');
-      showSuccess(ref, msg, link);
+      showSuccess(ref, msg, link, d.buyer);
     });
 
-    function showSuccess(ref, msg, link) {
-      const sentFiles = files.slice();
+    function showSuccess(ref, msg, link, buyerType) {
+      const sentFiles = buyerType === 'individual' ? files.slice() : [];
       form.hidden = true;
       const box = $('#order-success');
       box.hidden = false;
